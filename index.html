@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saver | Safety Check</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">SAVER</p>
+        <h1>Safety check for people living alone</h1>
+        <p class="intro">A simple prototype that helps a trusted person notice when help may be needed.</p>
+      </header>
+
+      <section class="card check-card" aria-labelledby="check-heading">
+        <div>
+          <p class="section-label">Step 1</p>
+          <h2 id="check-heading">Start a safety check</h2>
+          <p id="check-message" class="muted">Press the button to begin a simulated check.</p>
+        </div>
+        <button id="check-button" class="primary-button" type="button">Start safety check</button>
+      </section>
+
+      <section class="card status-card" aria-labelledby="heartbeat-heading">
+        <div class="status-heading">
+          <div>
+            <p class="section-label">Live status</p>
+            <h2 id="heartbeat-heading">Heartbeat status</h2>
+          </div>
+          <span id="status-badge" class="badge">Not checked</span>
+        </div>
+        <div class="heartbeat-reading">
+          <span id="heartbeat-value" class="heartbeat-value">--</span>
+          <span class="heartbeat-unit">BPM</span>
+        </div>
+        <p id="heartbeat-note" class="muted">No sensor is connected. This demo uses a sample reading.</p>
+      </section>
+
+      <section class="emergency-panel" aria-labelledby="emergency-heading">
+        <div class="emergency-icon" aria-hidden="true">!</div>
+        <div>
+          <p class="section-label">Important</p>
+          <h2 id="emergency-heading">Emergency reminder</h2>
+          <p>If someone is badly hurt, unconscious, or having trouble breathing, call 911 (or your local emergency number) immediately.</p>
+        </div>
+      </section>
+
+      <p class="prototype-note"><strong>Prototype only:</strong> Saver does not measure a real heartbeat or call emergency services yet.</p>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

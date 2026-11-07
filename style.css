@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #17233c;
+  background: #f4f7fb;
+  --navy: #17233c;
+  --blue: #2563eb;
+  --blue-light: #e8f0ff;
+  --muted: #61708a;
+  --border: #dbe3ef;
+  --danger: #a72d2d;
+  --danger-light: #fff0f0;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; min-width: 320px; }
+
+.app-shell { width: min(100% - 32px, 720px); margin: 0 auto; padding: 48px 0; }
+
+.hero { margin-bottom: 28px; }
+.eyebrow, .section-label { margin: 0 0 8px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); }
+h1, h2, p { margin-top: 0; }
+h1 { max-width: 620px; margin-bottom: 12px; font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.05; }
+h2 { margin-bottom: 8px; font-size: 1.35rem; }
+.intro, .muted { color: var(--muted); line-height: 1.55; }
+.intro { max-width: 560px; font-size: 1.08rem; }
+
+.card, .emergency-panel { border-radius: 20px; }
+.card { margin-bottom: 18px; padding: 24px; background: white; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(23, 35, 60, 0.06); }
+.check-card, .status-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.check-card h2 { margin-bottom: 5px; }
+.check-card p:last-child { margin-bottom: 0; }
+
+button { font: inherit; cursor: pointer; }
+.primary-button { flex: 0 0 auto; border: 0; border-radius: 12px; padding: 14px 20px; color: white; background: var(--blue); font-weight: 700; box-shadow: 0 5px 12px rgba(37, 99, 235, 0.25); }
+.primary-button:hover { background: #1d4ed8; }
+.primary-button:focus-visible { outline: 4px solid #bfdbfe; outline-offset: 2px; }
+
+.badge { display: inline-flex; border-radius: 999px; padding: 7px 11px; color: #53627a; background: #eef2f7; font-size: 0.85rem; font-weight: 700; }
+.badge.ready { color: #146c43; background: #dcfce7; }
+.heartbeat-reading { display: flex; align-items: baseline; gap: 10px; margin: 25px 0 6px; }
+.heartbeat-value { color: var(--blue); font-size: 4.4rem; font-weight: 800; line-height: 1; }
+.heartbeat-unit { color: var(--muted); font-weight: 700; }
+.status-card .muted { margin-bottom: 0; }
+
+.emergency-panel { display: flex; gap: 16px; margin-bottom: 20px; padding: 22px; color: #5f2020; background: var(--danger-light); border: 2px solid #f2b8b8; }
+.emergency-panel h2 { color: var(--danger); }
+.emergency-panel p:last-child { margin-bottom: 0; line-height: 1.55; }
+.emergency-icon { display: grid; flex: 0 0 38px; height: 38px; place-items: center; border-radius: 50%; color: white; background: var(--danger); font-size: 1.4rem; font-weight: 800; }
+.prototype-note { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+
+@media (max-width: 560px) {
+  .app-shell { padding: 28px 0; }
+  .check-card, .status-heading { align-items: flex-start; flex-direction: column; }
+  .primary-button { width: 100%; }
+}
