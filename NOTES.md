@@ -13,6 +13,8 @@ Saver is a simple web prototype for a safety-check idea. It currently includes:
 
 This is only a demonstration. It must not be used to decide whether someone is medically safe. A real version would need careful testing with medical and emergency-safety experts.
 
+After each save point, push it to GitHub.
+
 ## Next steps
 
 1. Test the layout on a phone and computer.
