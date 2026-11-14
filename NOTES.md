@@ -15,6 +15,32 @@ This is only a demonstration. It must not be used to decide whether someone is m
 
 After each save point, push it to GitHub.
 
+OpenAI model available with the local key: `gpt-5.6-luna`
+
+## Saver Version 1
+
+- Expo SDK: 58
+- App: `saver-app/`
+- Done: simulated heartbeat + movement safety flow, Are you okay? response, trusted-contact storage on the phone, and a computer-side OpenAI helper using `gpt-5.6-luna`.
+- AI helper: `saver-app/helper/server.js` reads the key only from `.env`; the key is never placed in the app.
+- Run helper: from the project folder, run `node saver-app/helper/server.js`.
+- Run Expo: from `saver-app`, run `npx expo start` (use the local Node LTS in `.tools/node` if needed).
+- Before scanning: replace `HELPER_URL` in `saver-app/App.js` with the computer’s Wi-Fi address shown by the helper.
+- Status: Expo SDK 58 dependencies are installed; `npx expo install --fix` reports up to date and `npx expo-doctor` passes 20/20 checks. Metro is running over LAN.
+- Expo preview: `exp://192.168.0.168:8081`
+- Next: finish dependency install, run Expo Doctor, test the short video flow, and refine the safety wording with adult/medical review.
+
+## Maybe Later
+
+- The user can cancel a false alarm within 30 seconds.
+- The user can press a big help button to call for help right away.
+- The user can say a secret word to send an alert quietly.
+- The user can see a warning when the battery or sensor stops working.
+- The user can see a reminder to call 911 in serious emergencies.
+- The user can share their location in the alert message.
+- The user can view a list of past alerts and checks.
+- The user can print a paper emergency card with their contacts.
+
 ## Next steps
 
 1. Test the layout on a phone and computer.

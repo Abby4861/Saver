@@ -1,6 +1,9 @@
 node_modules/
+.tools/
 .env*
 .env
+saver-app/helper/*.log
+saver-app/*.log
 .vercel/
 .expo/
 .DS_Store
