@@ -1,5 +1,6 @@
 node_modules/
 .tools/
+.npm-cache-*/
 .env*
 .env
 saver-app/helper/*.log
