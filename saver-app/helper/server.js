@@ -2,11 +2,9 @@ const http = require('http');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const { getKey, clearKey } = require('../server/getKey');
 
 const root = path.resolve(__dirname, '..', '..');
-const envText = fs.readFileSync(path.join(root, '.env'), 'utf8');
-const keyLine = envText.split(/\r?\n/).find((line) => line.startsWith('OPENAI_API_KEY='));
-const apiKey = keyLine ? keyLine.slice('OPENAI_API_KEY='.length).trim() : '';
 const modelMatch = fs.readFileSync(path.join(root, 'NOTES.md'), 'utf8').match(/`([^`]*luna[^`]*)`/i);
 const model = modelMatch ? modelMatch[1] : 'gpt-5.6-luna';
 const brief = fs.readFileSync(path.join(root, 'BRIEF.md'), 'utf8');
@@ -21,12 +19,13 @@ const server = http.createServer(async (req, res) => {
   req.on('end', async () => {
     try {
       const input = JSON.parse(body || '{}');
-      if (!apiKey || apiKey === 'paste-your-key-here') throw new Error('missing-key');
-      const response = await fetch('https://api.openai.com/v1/responses', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` }, body: JSON.stringify({ model, instructions, input: `User question: ${input.question}\nHeartbeat: ${input.heartbeat}\nMovement: ${input.movement}\nResponse: ${input.response}\nLocation: ${input.location}\nDevice status: ${input.deviceStatus}` }) });
-      if (!response.ok) throw new Error(`api-${response.status}`);
+      const request = async (key) => fetch('https://api.openai.com/v1/responses', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` }, body: JSON.stringify({ model, instructions, input: `User question: ${input.question}\nHeartbeat: ${input.heartbeat}\nMovement: ${input.movement}\nResponse: ${input.response}\nLocation: ${input.location}\nDevice status: ${input.deviceStatus}` }) });
+      let response = await request(await getKey());
+      if (response.status === 401) { clearKey(); response = await request(await getKey(true)); }
+      if (!response.ok) throw { message: 'The AI could not answer right now.', fix: `OpenAI returned HTTP ${response.status}.` };
       const data = await response.json(); const answer = data.output?.flatMap((item) => item.content || []).find((item) => item.type === 'output_text')?.text || 'I could not answer safely. Please contact a trusted person or emergency services.';
       res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ answer }));
-    } catch { res.writeHead(502, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ error: 'AI helper unavailable' })); }
+    } catch (error) { const issue = error && error.message && error.fix ? error : { message: 'The AI helper is unavailable.', fix: 'Check KEYGEN_URL and KEYGEN_TOKEN.' }; console.error(issue.fix); res.writeHead(502, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ error: issue })); }
   });
 });
 server.listen(8787, '0.0.0.0', () => console.log(`Saver AI helper running at http://${localAddress()}:8787`));
