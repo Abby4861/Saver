@@ -41,6 +41,15 @@ OpenAI model available with the local key: `gpt-5.6-luna`
 - The user can view a list of past alerts and checks.
 - The user can print a paper emergency card with their contacts.
 
+## Web and Vercel
+
+- Web packages added with `npx expo install react-dom react-native-web @expo/metro-runtime`.
+- Web layout keeps the app in a centered 400px-wide phone frame; Expo Go keeps its native layout.
+- Web AI requests go to `saver-app/api/ask.js`; Expo Go continues using the local helper.
+- Vercel root directory: `saver-app/`. `vercel.json` runs `npx expo export -p web`, serves `dist`, and rewrites routes to the app.
+- Vercel environment variables required: `KEYGEN_URL` and `KEYGEN_TOKEN`. The server function calls `getKey()` using those variables; no OpenAI key or token is stored in the app or GitHub.
+- Local web check: `npx expo start --web` serves the phone-frame UI. The deployed web AI check requires the Vercel key service to be configured with the two environment variables.
+
 ## Next steps
 
 1. Test the layout on a phone and computer.
