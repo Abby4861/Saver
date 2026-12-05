@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Alert, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, Linking, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { StatusBar } from 'expo-status-bar';
 
@@ -17,12 +17,14 @@ export default function App() {
   const [checkIn, setCheckIn] = useState(false);
   const [countdown, setCountdown] = useState(null);
   const [escalation, setEscalation] = useState('');
+  const [helpMessage, setHelpMessage] = useState('');
 
   useEffect(() => { AsyncStorage.getItem('trustedContact').then((value) => { if (value) { setContact(value); setSavedContact(value); } }); }, []);
   useEffect(() => { if (!checkIn || heartbeat === '--') return; const timer = setTimeout(() => setCountdown(30), 5000); return () => clearTimeout(timer); }, [checkIn, heartbeat]);
   useEffect(() => { if (countdown === null) return; if (countdown <= 0) { setEscalation('No response. In a real version, Saver would contact a trusted person or emergency service. This demo does not place calls.'); setCountdown(null); setCheckIn(false); return; } const timer = setTimeout(() => setCountdown((value) => value - 1), 1000); return () => clearTimeout(timer); }, [countdown]);
   const startMonitoring = () => { setHeartbeat('72'); setMovement('Normal'); setCheckIn(true); setCountdown(null); setEscalation(''); setAnswer('Monitoring is a demonstration only. Heartbeat and movement are simulated.'); };
   const confirmOkay = () => { setCheckIn(false); setCountdown(null); setEscalation('You confirmed that you are okay. The demo alert was canceled before help would be contacted.'); };
+  const getHelpNow = async () => { setHelpMessage('Opening your phone dialer. Review the number and confirm the call yourself.'); try { await Linking.openURL('tel:911'); } catch { setHelpMessage('Please call 911 or your local emergency number now.'); } };
   const saveContact = async () => { const value = contact.trim(); if (!value) { Alert.alert('Add a trusted contact', 'Enter a phone number first.'); return; } await AsyncStorage.setItem('trustedContact', value); setSavedContact(value); Alert.alert('Saved on this phone', 'Saver will use this trusted contact in the next alert flow.'); };
   const askAI = async () => {
     if (!question.trim()) return; setThinking(true); setAnswer('');
@@ -35,6 +37,7 @@ export default function App() {
     <View style={styles.card}><Text style={styles.label}>1 · MAIN JOB</Text><Text style={styles.heading}>Watch for a possible emergency</Text><Text style={styles.body}>This demo uses sample readings so you can show the full safety flow without a wearable.</Text><View style={styles.readings}><View><Text style={styles.readingValue}>{heartbeat}</Text><Text style={styles.readingLabel}>BPM sample</Text></View><View><Text style={styles.readingValue}>{movement}</Text><Text style={styles.readingLabel}>movement</Text></View></View><Pressable style={styles.primary} onPress={startMonitoring}><Text style={styles.primaryText}>{checkIn ? 'Monitoring started' : 'Start safety check'}</Text></Pressable></View>
     <View style={[styles.card, styles.warning]}><Text style={styles.label}>SAFETY FIRST</Text><Text style={styles.heading}>{countdown === null ? 'Are you okay?' : `Possible emergency · ${countdown}s left`}</Text><Text style={styles.body}>{countdown === null && checkIn ? 'Saver is watching the sample. If it detects a possible emergency, a 30-second check-in countdown will appear.' : 'Saver checks movement and a response. Do not use heartbeat alone. If someone is badly hurt or having trouble breathing, call 911 immediately.'}</Text>{checkIn && <Pressable style={styles.secondary} onPress={confirmOkay}><Text style={styles.secondaryText}>{countdown === null ? 'Yes, I am okay' : 'Cancel false alarm'}</Text></Pressable>}{countdown !== null ? <Text style={styles.saved}>Tap “Cancel false alarm” before the timer ends to stop this demo escalation.</Text> : null}{escalation ? <Text style={styles.saved}>{escalation}</Text> : null}</View>
     <View style={styles.card}><Text style={styles.label}>3 · TRUSTED CONTACT</Text><Text style={styles.heading}>Save a family member</Text><TextInput value={contact} onChangeText={setContact} placeholder="Phone number" keyboardType="phone-pad" style={styles.input} /><Pressable style={styles.secondary} onPress={saveContact}><Text style={styles.secondaryText}>Save on this phone</Text></Pressable>{savedContact ? <Text style={styles.saved}>Saved: {savedContact}</Text> : null}</View>
+    <View style={styles.card}><Text style={styles.label}>IMMEDIATE HELP</Text><Text style={styles.heading}>Need help right now?</Text><Text style={styles.body}>For a serious emergency, call 911 or your local emergency number. Saver will open the phone dialer; you must confirm the call.</Text><Pressable style={{ alignItems: 'center', backgroundColor: '#a72d2d', borderRadius: 14, padding: 17 }} onPress={getHelpNow}><Text style={{ color: '#fff', fontSize: 18, fontWeight: '800' }}>Get help now</Text></Pressable>{helpMessage ? <Text style={styles.saved}>{helpMessage}</Text> : null}</View>
     <View style={styles.card}><Text style={styles.label}>4 · AI CHECK</Text><Text style={styles.heading}>Ask a simple question</Text><TextInput value={question} onChangeText={setQuestion} multiline style={styles.input} /><Pressable disabled={thinking} style={[styles.primary, thinking && styles.disabled]} onPress={askAI}><Text style={styles.primaryText}>{thinking ? 'Thinking…' : 'Check'}</Text></Pressable>{answer ? <Text style={styles.answer}>{answer}</Text> : null}</View>
     <Text style={styles.footer}>Prototype only. Sensor data is simulated. Saver may make mistakes. Use emergency services for serious emergencies.</Text>
   </ScrollView></View></SafeAreaView>;
